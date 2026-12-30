@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Metapercept Portfolio
 
-## Getting Started
+Next.js version of the Metapercept portfolio site.
 
-First, run the development server:
+## Run it
 
 ```bash
+cp .env.example .env.local   # first time only
+npm install                  # first time only
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Folders
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├── app/                  Pages. The folder name is the web address.
+│   ├── page.tsx          Home page (empty for now)
+│   ├── layout.tsx        Wraps every page: fonts, header, footer
+│   ├── globals.css       Brand colors and base styles
+│   └── fonts/
+├── layout/               Header, footer, menus and language switcher
+├── data/
+│   └── navigation.ts     Every header and footer link
+└── lib/
+    ├── portfolioApi.ts   All calls to the backend
+    └── i18n/             Languages and Google Translate
+public/                   Images and other files served as they are
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where do I change…
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| What | File |
+| --- | --- |
+| Links in the menu or footer | `src/data/navigation.ts` |
+| Look of the menu or footer | `src/layout/` |
+| Colors | `src/app/globals.css` |
+| Backend address | `.env.local` |

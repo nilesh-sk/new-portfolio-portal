@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* Metapercept brand colors, same values as the main website and blog. */
+@theme static {
+  --color-ink: #0a111a;
+  --color-ink-muted: #3d4a5c;
+  --color-blue: #304f9f;
+  --color-yellow: #fbb615;
+  --color-red: #eb2129;
+  --color-green: #126d39;
+  --color-orange: #f48020;
+  --color-grey: #cbcccb;
+  --color-border: #e2e6ec;
+  --color-stage: #f7f8fa;
+}
+
+/* font-sans = body text, font-display = headings, font-mono = menu headings */
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-label), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Google Website Translator — hide ALL chrome; keep .goog-te-combo for JS
+   ========================================================================== */
+
+/* Host must never take layout space (was causing the white gap above header) */
+#google_translate_element {
+  position: fixed !important;
+  left: -10000px !important;
+  top: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+  z-index: -1 !important;
+}
+
+/* Hide gadget chrome; the <select class="goog-te-combo"> stays in DOM for JS */
+.goog-logo-link,
+.goog-te-gadget > span > a,
+.goog-te-gadget span,
+.goog-te-gadget .goog-te-combo + span {
+  display: none !important;
+}
+
+.goog-te-gadget {
+  color: transparent !important;
+  font-size: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/*
+  Top banner iframe — classic + current Google class names.
+  display:none is required; visibility:hidden alone still reserves / offsets body.
+*/
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
+body > .skiptranslate,
+body > .skiptranslate > iframe,
+iframe.skiptranslate {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  width: 0 !important;
+  border: none !important;
+  position: absolute !important;
+  top: -9999px !important;
+  left: -9999px !important;
+}
+
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-te-spinner-pos,
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-te-ftab,
+.goog-te-ftab-frame {
+  display: none !important;
+}
+
+/* Undo the ~40px body offset Google applies when the banner mounts */
+html {
+  margin-top: 0 !important;
+}
+
+html body,
+body {
+  top: 0 !important;
+  margin-top: 0 !important;
+  position: static !important;
+}
+
+/* No yellow highlight on translated nodes */
+font {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+
+/*
+  Translated pages (Google adds .translated-ltr / .translated-rtl to <html>):
+  long words such as German compounds may break and hyphenate instead of
+  overflowing narrow columns. English pages are unaffected.
+*/
+html.translated-ltr body,
+html.translated-rtl body {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
