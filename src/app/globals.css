@@ -37,6 +37,20 @@ body {
   outline-offset: 2px;
 }
 
+/* Dark section with faint grid lines, as on the main website and blog. */
+.dark-grid {
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  color: #ffffff;
+}
+
+.dark-grid :focus-visible {
+  outline-color: var(--color-yellow);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

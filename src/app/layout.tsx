@@ -9,7 +9,7 @@ import "./globals.css";
 const heading = Roboto({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["500", "700"],
+  weight: ["500", "700", "900"],
 });
 
 const body = localFont({
@@ -26,6 +26,8 @@ const label = Roboto_Mono({
 
 export const metadata: Metadata = {
   title: "Portfolio | Metapercept",
+  description:
+    "Discover how we deliver end-to-end solutions in software engineering, technical writing, DITA XML, and content architecture.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
