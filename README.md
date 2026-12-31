@@ -15,7 +15,8 @@ npm run dev
 ```
 src/
 ├── app/                  Pages. The folder name is the web address.
-│   ├── page.tsx          Home page (empty for now)
+│   ├── page.tsx          Home page
+│   ├── home/hero.tsx     Project slider at the top of the home page
 │   ├── layout.tsx        Wraps every page: fonts, header, footer
 │   ├── globals.css       Brand colors and base styles
 │   └── fonts/
